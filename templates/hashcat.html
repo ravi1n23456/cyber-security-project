@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>🧪 Hashcat Simulation</h2>
+
+<p>
+    This module simulates Hashcat-style password cracking using
+    limited datasets and controlled parameters for educational purposes.
+</p>
+
+<label>Hash:</label>
+<input id="hashcatHash" placeholder="Enter hash (e.g. MD5)">
+<br><br>
+
+<label>Hash Mode:</label>
+<select id="hashcatMode">
+    <option value="md5">MD5</option>
+    <option value="sha1">SHA-1</option>
+    <option value="sha256">SHA-256</option>
+</select>
+
+<br><br>
+
+<label>Attack Type:</label>
+<select id="hashcatAttack">
+    <option value="dictionary">Dictionary Attack</option>
+    <option value="bruteforce">Brute Force Attack</option>
+</select>
+
+<br><br>
+
+<button onclick="runHashcat()">Run Hashcat Simulation</button>
+
+<pre id="hashcatResult" class="result"></pre>
+
+<br>
+<a href="/" class="back">⬅ Back to Home</a>
+{% endblock %}

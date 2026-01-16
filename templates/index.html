@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Offline Password Hashing Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Offline Password Hashing Analyzer</h1>
+        <p class="intro">
+            Enter a password and select a hashing algorithm to test how long it takes.
+        </p>
+
+        <p style="text-align:right; margin-top:-10px;">
+            <a href="/help" style="font-size:14px; text-decoration:none; color:#0059ff;">
+                ❓ Help / How to use this tool
+            </a>
+        </p>
+
+        <!-- ===============================
+         HASHING SECTION
+    ================================ -->
+        <div class="card">
+            <h2>Test a password</h2>
+
+            <label>Password:</label>
+            <input type="text" id="password" placeholder="Type any password">
+
+            <label>Algorithm:</label>
+            <select id="algorithm">
+                <option value="md5">MD5</option>
+                <option value="sha256">SHA-256</option>
+                <option value="bcrypt">bcrypt</option>
+                <option value="scrypt">scrypt</option>
+                <option value="argon2">Argon2id</option>
+            </select>
+
+            <div id="bcrypt-options">
+                <label>bcrypt cost (rounds):</label>
+                <input type="number" id="cost" value="12">
+            </div>
+
+            <button id="runTest">Run Test</button>
+            <div id="result" class="result-box"></div>
+        </div>
+
+        <!-- ===============================
+         DICTIONARY ATTACK
+    ================================ -->
+        <div class="card">
+            <h2>Dictionary Attack (rockyou.txt)</h2>
+
+            <label>Password to crack:</label>
+            <input type="text" id="secret" placeholder="Enter password">
+
+            <button id="runRockyou" style="background:#0f8;">
+                Run with rockyou.txt
+            </button>
+
+            <div id="dictResult" class="result-box"></div>
+        </div>
+
+        <!-- ===============================
+         HASHCAT SIMULATION
+    ================================ -->
+        <div class="card">
+            <h2>Hashcat Simulation</h2>
+
+            <label>Enter a hash (MD5 recommended):</label>
+            <input type="text" id="hashcat_hash" placeholder="e.g. 5f4dcc3b5aa765d61d8327deb882cf99">
+
+            <label>Select Attack Mode:</label>
+            <select id="hashcat_mode">
+                <option value="0">Mode 0 – MD5</option>
+                <option value="100">Mode 100 – SHA1</option>
+                <option value="1400">Mode 1400 – SHA256</option>
+            </select>
+
+            <button id="runHashcat" style="background:#ff9800;">
+                Run Hashcat Simulation
+            </button>
+
+            <div id="hashcatResult" class="result-box"></div>
+        </div>
+
+        <!-- ===============================
+         JOHN THE RIPPER SIMULATION
+    ================================ -->
+        <div class="card">
+            <h2>John the Ripper Simulation</h2>
+
+            <label>Enter a hash:</label>
+            <input type="text" id="john_hash" placeholder="Paste MD5 hash">
+
+            <button id="runJohn" style="background:#aa00ff;">
+                Run JTR Simulation
+            </button>
+
+            <div id="johnResult" class="result-box"></div>
+        </div>
+
+        <!-- ===============================
+         BRUTE FORCE ATTACK
+    ================================ -->
+        <div class="card">
+            <h2>Brute-Force Attack (max 3 chars)</h2>
+
+            <label>Enter password:</label>
+            <input type="text" id="bfTarget" placeholder="Example: ab3">
+
+            <button id="runBruteforce" style="background:#ff4444;">
+                Run Brute Force
+            </button>
+
+            <div id="bfResult" class="result-box"></div>
+        </div>
+
+        <!-- ===============================
+     MINI CRUNCH (EDUCATIONAL)
+================================ -->
+        <div class="card">
+
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h2>Mini Crunch</h2>
+                <span style="
+            background:#e3f2fd;
+            color:#0d47a1;
+            font-size:12px;
+            padding:4px 8px;
+            border-radius:6px;
+        ">
+                    Educational
+                </span>
+            </div>
+
+            <p class="intro" style="font-size:14px; color:#555; margin-top:5px;">
+                Simplified wordlist generator inspired by Crunch.
+                Designed only for learning password patterns.
+            </p>
+
+            <p style="font-size:13px; color:#b00020;">
+                ⚠ Max length limited to prevent misuse.
+            </p>
+
+            <label>Character set:</label>
+            <input type="text" id="crunch_charset" placeholder="Example: abc123" value="abc123">
+
+            <label>Minimum length:</label>
+            <input type="number" id="crunch_min" value="1" min="1" max="4">
+
+            <label>Maximum length (max 4):</label>
+            <input type="number" id="crunch_max" value="3" min="1" max="4">
+
+            <button id="runCrunch" style="background:#0d6efd; margin-top:10px;">
+                Generate Wordlist
+            </button>
+
+            <div id="crunchResult" class="result-box" style="
+            max-height:220px;
+            overflow-y:auto;
+            white-space:pre-line;
+         ">
+            </div>
+
+        </div>
+
+
+        <!-- ===============================
+     JAVASCRIPT FILES
+=============================== -->
+        <script src="{{ url_for('static', filename='script.js') }}"></script>
+        <script src="{{ url_for('static', filename='script_advance.js') }}"></script>
+
+</body>
+
+</html>

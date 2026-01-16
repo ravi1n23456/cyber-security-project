@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>📘 Dictionary Attack</h2>
+
+<p>
+    A dictionary attack checks whether a password exists in a list of
+    commonly used passwords (rockyou.txt).
+</p>
+
+<input id="dictPassword" placeholder="Enter password">
+<button onclick="runDictionary()">Run Dictionary Attack</button>
+
+<div id="dictResult" class="result"></div>
+
+<a href="/" class="back">⬅ Back to Home</a>
+
+<script src="/static/script.js"></script>
+{% endblock %}

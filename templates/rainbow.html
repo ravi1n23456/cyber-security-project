@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>🌈 Rainbow Table Attack</h2>
+<input id="rainHash" placeholder="Enter MD5 hash">
+<button onclick="runRainbow()">Run Rainbow Attack</button>
+<div id="rainResult" class="result"></div>
+<a href="/" class="back">⬅ Back</a>
+<script src="/static/script.js"></script>
+{% endblock %}

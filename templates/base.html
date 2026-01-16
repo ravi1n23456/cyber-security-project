@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Offline Password Cracking Tool</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- TOP HEADER -->
+    <!-- <header class="app-header">
+        <h1>🔐 Offline Password Cracking Tool</h1>
+        <p>Educational password security and cracking demonstration</p>
+    </header> -->
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="app-container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- JavaScript (KEEP THIS) -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>

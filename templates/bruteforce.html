@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>⚡ Brute Force Attack</h2>
+
+<p>
+    This brute force attack generates all possible combinations of
+    lowercase letters (a–z) and digits (0–9) up to a maximum length of 4.
+</p>
+
+<input id="brutePassword" placeholder="Enter password (max 4 characters)">
+<button onclick="runBruteForce()">Run Brute Force</button>
+
+<div id="bruteResult" class="result"></div>
+
+
+<a href="/" class="back">⬅ Back to Home</a>
+
+<script src="/static/script.js"></script>
+{% endblock %}

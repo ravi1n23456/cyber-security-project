@@ -1,0 +1,107 @@
+/* ===== GLOBAL ===== */
+
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    background: radial-gradient(circle at top, #0f172a, #020617);
+    color: #e5e7eb;
+}
+
+/* ===== HEADER (base.html) ===== */
+.app-header {
+    padding: 30px 40px 10px;
+}
+
+.app-header h1 {
+    margin: 0;
+    font-size: 2.3rem;
+    color: #38bdf8;
+}
+
+.app-header p {
+    margin-top: 6px;
+    color: #94a3b8;
+    font-size: 0.95rem;
+}
+
+/* ===== MAIN CONTAINER ===== */
+.app-container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 40px 30px;
+}
+
+/* ===== HOME TITLE ===== */
+.title {
+    font-size: 2.4rem;
+    color: #38bdf8;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #94a3b8;
+    max-width: 700px;
+    margin-bottom: 40px;
+    line-height: 1.6;
+}
+
+/* ===== GRID ===== */
+.tool-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 26px;
+}
+
+/* ===== CARD ===== */
+.tool-card {
+    background: #020617;
+    border: 1px solid #1e293b;
+    border-radius: 14px;
+    padding: 22px;
+    text-decoration: none;
+    color: #e5e7eb;
+    transition: all 0.25s ease;
+}
+
+.tool-card h3 {
+    color: #38bdf8;
+    margin-bottom: 8px;
+}
+
+.tool-card p {
+    color: #cbd5f5;
+    font-size: 0.95rem;
+}
+
+/* ===== HOVER ===== */
+.tool-card:hover {
+    transform: translateY(-6px);
+    border-color: #38bdf8;
+    box-shadow: 0 0 18px rgba(56, 189, 248, 0.25);
+}
+
+/* ===== HIGHLIGHT ===== */
+.tool-card.highlight {
+    border-color: #22d3ee;
+}
+
+.tool-card.highlight h3 {
+    color: #22d3ee;
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 600px) {
+    .title {
+        font-size: 1.9rem;
+    }
+
+    .app-header h1 {
+        font-size: 1.9rem;
+    }
+}

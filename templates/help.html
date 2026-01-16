@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Help | Offline Password Cracking Analyzer</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        .help-container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            font-size: 18px;
+            line-height: 1.7;
+        }
+        h1, h2 {
+            text-align: center;
+        }
+        a.button {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            padding: 12px;
+            background: dodgerblue;
+            color: #fff;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="help-container">
+    <h1>Help & User Guide</h1>
+    <p>
+        This tool helps you understand how password hashing and password cracking work.
+        You can test hashing algorithms, measure hashing time, and perform a simplified 
+        dictionary attack using <b>rockyou.txt</b>.
+    </p>
+
+    <h2>1. Hashing Algorithms</h2>
+    <p>
+        Enter any password and select one of the hashing algorithms (MD5, SHA-256, bcrypt, 
+        scrypt, Argon2).  
+        The tool shows:
+        <ul>
+            <li>Generated Hash</li>
+            <li>Time taken to hash</li>
+            <li>Difficulty of cracking</li>
+        </ul>
+    </p>
+
+    <h2>2. Dictionary Attack (rockyou.txt)</h2>
+    <p>
+        This feature searches for your password in the popular password list 
+        <b>rockyou.txt</b>.  
+        Enter a password → click “Run with rockyou.txt”.
+    </p>
+    <p>
+        The system will show:
+        <ul>
+            <li>Whether the password was found</li>
+            <li>How many attempts it took</li>
+            <li>Total time taken</li>
+        </ul>
+    </p>
+
+    <h2>3. File Required</h2>
+    <p>
+        Make sure <b>rockyou.txt</b> is placed in the main project folder (same folder as app.py).
+        Otherwise, the dictionary attack won't work.
+    </p>
+
+    <h2>4. Purpose</h2>
+    <p>
+        This project is designed for educational purpose only:
+        <ul>
+            <li>Understanding hashing algorithms</li>
+            <li>Learning password strength</li>
+            <li>Understanding dictionary attacks</li>
+        </ul>
+    </p>
+
+    <h2>5. Note</h2>
+    <p>
+        Do NOT use this tool for illegal purposes.  
+        Always test using your own passwords or example values.
+    </p>
+
+    <a href="/" class="button">⬅ Back to Home</a>
+</div>
+
+</body>
+</html>

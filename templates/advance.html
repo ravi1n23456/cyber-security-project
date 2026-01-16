@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Advanced Cracking Tools</title>
+
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- CryptoJS for MD5 / SHA hashing (used in simulations) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Advanced Cracking Tools</h1>
+        <p class="intro">
+            These tools are computationally heavier and are separated from the main page.
+        </p>
+
+        <p>
+            <a href="/" style="font-size:14px; color:#007bff;">⬅ Back to Home</a>
+        </p>
+
+        <!-- ===============================
+         HASHCAT SIMULATION
+    ================================ -->
+        <div class="card">
+            <h2>Hashcat Simulation</h2>
+
+            <label>Enter hash:</label>
+            <input type="text" id="hashcatHash" placeholder="Paste hash here">
+
+            <label>Select Mode:</label>
+            <select id="hashcatMode">
+                <option value="0">Mode 0 – MD5</option>
+                <option value="100">Mode 100 – SHA1</option>
+                <option value="1400">Mode 1400 – SHA256</option>
+            </select>
+
+            <button id="runHashcat" style="background:#ff9800;">
+                Run Hashcat Simulation
+            </button>
+
+            <div id="hashcatResult" class="result-box"></div>
+        </div>
+
+        <!-- ===============================
+         JOHN THE RIPPER SIMULATION
+    ================================ -->
+        <div class="card">
+            <h2>John the Ripper Simulation</h2>
+
+            <label>Enter hash:</label>
+            <input type="text" id="jtrHash" placeholder="Paste MD5 hash">
+
+            <button id="runJTR" style="background:#aa00ff;">
+                Run JTR Simulation
+            </button>
+
+            <div id="jtrResult" class="result-box"></div>
+        </div>
+
+        <!-- ===============================
+         SAFE BRUTE FORCE (CLIENT SIDE)
+    ================================ -->
+        <div class="card">
+            <h2>Brute-Force Attack (max 4 chars)</h2>
+
+            <label>Enter password:</label>
+            <input type="text" id="bruteInput" placeholder="Example: ab3">
+
+            <button id="runBrute" style="background:#ff5252;">
+                Run Brute Force
+            </button>
+
+            <div id="bruteResult" class="result-box"></div>
+        </div>
+
+        <!-- ===============================
+         MINI CRUNCH (EDUCATIONAL)
+    ================================ -->
+        <div class="card">
+            <h2>Crunch</h2>
+
+            <label>Character set:</label>
+            <input type="text" id="crunch_charset" value="abc123">
+
+            <label>Minimum length:</label>
+            <input type="number" id="crunch_min" value="1" min="1" max="4">
+
+            <label>Maximum length (max 4):</label>
+            <input type="number" id="crunch_max" value="3" min="1" max="4">
+
+            <button id="runCrunch">
+                Generate Wordlist
+            </button>
+
+            <div id="crunchResult" class="result-box"></div>
+        </div>
+
+    </div>
+
+    <!-- ===============================
+     ADVANCED PAGE JAVASCRIPT
+=============================== -->
+    <script src="{{ url_for('static', filename='script_advance.js') }}"></script>
+
+</body>
+
+</html>

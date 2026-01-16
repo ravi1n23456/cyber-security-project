@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>🧱 Mini Crunch</h2>
+
+<p>
+    Mini Crunch generates password candidates for learning purposes.
+</p>
+
+<input id="charset" value="abc123">
+<input id="minLen" value="1">
+<input id="maxLen" value="3">
+
+<button onclick="runCrunch()">Generate Wordlist</button>
+
+<pre id="crunchResult" class="result"></pre>
+
+<a href="/" class="back">⬅ Back to Home</a>
+{% endblock %}

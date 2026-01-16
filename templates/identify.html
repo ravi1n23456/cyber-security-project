@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Hash Identifier{% endblock %}
+
+{% block content %}
+<h2>Hash Identifier</h2>
+
+<p>
+    This module identifies the probable hashing algorithm
+    based on hash length and structure.
+</p>
+
+<form method="POST">
+    <textarea name="hash" rows="3" placeholder="Paste hash here"></textarea>
+    <br><br>
+    <button type="submit">Identify Hash</button>
+</form>
+
+{% if result %}
+<div class="result">
+    <strong>Result:</strong> {{ result }}
+</div>
+{% endif %}
+
+<a href="/" class="back">⬅ Back to Home</a>
+{% endblock %}

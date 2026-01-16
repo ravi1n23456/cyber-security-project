@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>🔐 Hash Analyzer</h2>
+
+<p>
+    This module demonstrates modern password hashing algorithms and measures
+    execution time.
+</p>
+
+<label>Password:</label>
+<input id="plainText" placeholder="Enter password">
+
+<label>Algorithm:</label>
+<select id="hashAlgo" onchange="toggleCost()">
+    <option value="md5">MD5</option>
+    <option value="sha256">SHA-256</option>
+    <option value="bcrypt">bcrypt</option>
+    <option value="scrypt">scrypt</option>
+    <option value="argon2id">Argon2id</option>
+</select>
+
+<!-- bcrypt cost input -->
+<div id="bcryptCostBox" style="display:none; margin-top:10px">
+    <label>bcrypt cost (rounds):</label>
+    <input id="bcryptCost" type="number" value="12" min="4" max="16">
+    <small>(Higher = slower & more secure)</small>
+</div>
+
+<br><br>
+<button onclick="runHash()">Generate Hash</button>
+
+<pre id="hashResult" class="result"></pre>
+
+<a href="/" class="back">⬅ Back to Home</a>
+{% endblock %}
